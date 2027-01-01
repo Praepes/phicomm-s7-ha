@@ -1,14 +1,29 @@
-# Phicomm S7 Body Fat Scale — ESP8266 Replacement Firmware
+# 斐讯 S7 体脂秤固件 · Home Assistant
 
-斐讯 S7 体脂秤 ESP8266 替代固件，原生支持 Home Assistant MQTT 集成。
-
-斐讯云服务已关闭，此固件让你的 S7 体脂秤重获新生。
+用 ESP8266 替代固件把斐讯 S7 接入本地 MQTT 和 Home Assistant。支持体重、阻抗和体成分估算，无需斐讯云服务。刷写只更新 ESP8266，称重 MCU 保留原厂程序。
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/platform-ESP8266-orange)
 ![HA](https://img.shields.io/badge/Home%20Assistant-MQTT%20Discovery-41BDF5)
 
-## 功能
+## 选择固件
+
+| 版本 | 适用场景 | 下载 |
+| --- | --- | --- |
+| **v1.0.1 稳定版** | 日常称重和 Home Assistant 接入 | [稳定版固件](https://github.com/Praepes/phicomm-s7-ha/releases/tag/v1.0.1) |
+| **v1.1.0-rc4 预发布版** | 自定义面板指示灯、观察 MCU 待机行为 | [RC4 固件与校验文件](https://github.com/Praepes/phicomm-s7-ha/releases/tag/v1.1.0-rc4) |
+
+## RC4 新增功能与实测
+
+- **面板控制**　网页和 Home Assistant 可配置 5 个状态位。将 LED2 设为「跟随 Wi-Fi」、LED4 设为「置位」，已在一台 S7 上验证联网时 Wi-Fi 图标常亮。可一键恢复自动。
+- **待机诊断**　分别查看 ESP 在线时间、称重帧数、空秤持续时间和串口中断次数。支持四组固定参数与动态模式的单轮对照。
+- **实测限制**　五轮共收到 1,673 个有效称重帧，解析错误和 Wi-Fi 断连均为 0。五轮最终都停止上报，**暂未实现 MCU 持续唤醒**。ESP 在线不代表称重 MCU 仍在上报。
+
+[RC4 测试步骤与各轮结果](https://github.com/Praepes/phicomm-s7-ha/blob/v1.1.0-rc4/release/RC4.md) · [RC4 源码](https://github.com/Praepes/phicomm-s7-ha/tree/v1.1.0-rc4)
+
+> 加热默认禁用。RC4 尚未完成实机温升和硬件保护验证，建议保持关闭。请在可信局域网内使用，状态接口含个人测量数据。
+
+## 稳定版功能
 
 - **体重测量** — MCU UART 协议解析，实时体重读数
 - **8 电极阻抗测量** — CS1258 BIA AFE 驱动，9 通道扫描（双脚 + 双手握柄）
@@ -20,7 +35,7 @@
 - **中文 Web UI** — 简洁的配置界面，调试信息折叠
 - **OTA 升级** — 支持 ArduinoOTA 和网页升级
 
-## 截图
+## 网页与 Home Assistant 实体
 
 ### Web UI
 浏览器访问秤的 IP 地址即可看到中文界面：
@@ -85,17 +100,17 @@ MQTT Discovery 自动创建以下实体：
 
 ### 方法一：直接刷入编译好的固件
 
-1. 从 [Releases](../../releases) 下载 `phicomm_s7_v1.0.bin`
+1. 从 [稳定版发布页](https://github.com/Praepes/phicomm-s7-ha/releases/tag/v1.0.1) 下载 `phicomm_s7_v1.0.1.bin`
 2. 使用 `esptool.py` 刷入：
    ```bash
-   esptool.py --port COMx --baud 115200 write_flash 0x0 phicomm_s7_v1.0.bin
+   esptool.py --port COMx --baud 115200 write_flash 0x0 phicomm_s7_v1.0.1.bin
    ```
 3. 秤重启后会创建热点 `S7-xxxxxx`，连接后访问 `192.168.4.1` 配置 WiFi
 
 ### 方法二：PlatformIO 编译
 
 ```bash
-git clone https://github.com/Praepes/phicomm-s7-ha.git
+git clone --branch v1.0.1 https://github.com/Praepes/phicomm-s7-ha.git
 cd phicomm-s7-ha
 pio run -e s7_esp8266_1m          # 编译
 pio run -e s7_esp8266_1m -t upload # 串口刷入
@@ -120,7 +135,7 @@ pio run -e s7_esp8266_1m_ota -t upload
 4. 设置你的 WiFi SSID 和密码
 5. 设置 MQTT 服务器地址和凭据
 6. 设置用户资料（性别、年龄、身高）
-7. 如需加热器，将 GPIO 设为 `13`
+7. 保持加热禁用（GPIO 为 `-1`）
 8. 点击「保存设置」
 
 ### Home Assistant MQTT 配置
@@ -205,7 +220,7 @@ A: 确保双脚踩在金属电极上、双手握住握柄。CS1258 需要人体�
 A: 确认 MQTT 集成已配置，秤的 MQTT 状态灯（Web UI）为绿色。可尝试在 HA 中重新加载 MQTT 集成。
 
 **Q: 加热器不工作？**
-A: 在 Web UI 中将加热器 GPIO 设为 `13`。默认公版固件加热器是禁用的 (`-1`)。
+默认配置已禁用加热（`-1`）。仅设置 GPIO 无法验证供电和过温保护，建议保持禁用。
 
 **Q: MCU 离线？**
 A: MCU 在无操作 ~30 秒后进入休眠。踩上秤即可唤醒。
