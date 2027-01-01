@@ -1,0 +1,16 @@
+========================= 2 succeeded in 00:00:08.218 =========================
+PASS status bits, XOR, malformed and fragmented frames, 1M random bytes
+PASS v1.0 real frame replay, no TX on silent start, opt-in migration
+PASS 40 panel settings, five MQTT selectors, preview expiry, auth, EEPROM and factory-bit isolation
+PASS stock 0x12 ACK, rejected corrupt request, no false weight or heat
+PASS config migration, HA discovery, actual PubSubClient, profiles, panel, unit ACK
+PASS 9-channel bit-bang, both ADC conversions, debounce, UART during scan, failure and step-off
+PASS thermal interlocks, duplicate ON, MQTT replay, timer, OTA, WiFi, broker loss
+PASS 880-sample burst, timeout boundary, and confirmed empty reports after load
+PASS RC4 four exact profiles, auth, no heat, timeout, 13 MAC and dynamic transitions
+PASS 24 simulated hours, silent MCU with TX echo, loss and recovery
+PASS state JSON, 23 discovery configs, web scripts, LED controls and refresh
+PASS identical serial / OTA images, QIO 1 MB, aligned segment checksums, OTA space
+Size 388064 SHA256 a9ca202cfc191dff6f298ba0ea852f49f8e5278dd10a45201769c2f2f9a73115
+PASS offline panel preview and reset
+PASS read-only monitor including negative cases

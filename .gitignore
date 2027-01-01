@@ -1,6 +1,7 @@
 .pio/
 .vscode/
 src/config.h
+include/config.h
 *.swp
 *.swo
 *~

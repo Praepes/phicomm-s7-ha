@@ -20,20 +20,3 @@
 #define S7_PROFILE_GENDER_MALE 1
 #define S7_PROFILE_AGE 30
 #define S7_PROFILE_HEIGHT_M 1.75f
-
-// Weight calibration:
-// weight_kg = max(0, (raw - tare) * scale)
-// Start with scale=1.0 and use MQTT commands to calibrate after checking raw movement.
-#define S7_WEIGHT_TARE_DEFAULT 0
-#define S7_WEIGHT_SCALE_DEFAULT 1.0f
-
-// Experimental weight read setup. Adjust if live raw values do not move with load.
-#define S7_WEIGHT_REG8 0x33
-#define S7_WEIGHT_REG7 0x00
-#define S7_WEIGHT_USE_REG7 0
-
-// Stock firmware points to GPIO13 active-high for the heat-test output.
-// It remains disabled by default; set 13 after PCB verification.
-#define S7_HEATER_PIN -1
-#define S7_HEATER_ACTIVE_HIGH 1
-#define S7_HEATER_MAX_SECONDS 30
